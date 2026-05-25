@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friendly Match – Gizlilik Politikası / Privacy Policy</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #05080d;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0a1228 0%, #0d1a38 100%);
+      border-bottom: 1px solid rgba(59,130,246,0.2);
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+
+    .hero-icon {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+      border-radius: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 16px 40px rgba(37,99,235,0.4);
+    }
+
+    .hero-icon svg { width: 44px; height: 44px; fill: white; }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .lang-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px 24px 0;
+    }
+
+    .lang-btn {
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(59,130,246,0.3);
+      background: transparent;
+      color: rgba(255,255,255,0.5);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active, .lang-btn:hover {
+      background: rgba(37,99,235,0.25);
+      border-color: rgba(59,130,246,0.6);
+      color: #60a5fa;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 20px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .item {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .item:last-child { border-bottom: none; }
+
+    .item-header {
+      display: flex;
+      align-items: center;
+      padding: 18px 20px;
+      cursor: pointer;
+      gap: 14px;
+    }
+
+    .item-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      background: rgba(37,99,235,0.15);
+      border: 1px solid rgba(37,99,235,0.2);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .item-icon svg { width: 22px; height: 22px; fill: #3b82f6; }
+
+    .item-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .item-short {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    .item-body {
+      display: none;
+      padding: 0 20px 18px 80px;
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .item.open .item-body { display: block; }
+
+    .chevron {
+      margin-left: auto;
+      flex-shrink: 0;
+      transition: transform 0.25s;
+    }
+
+    .item.open .chevron { transform: rotate(180deg); }
+    .chevron svg { width: 18px; height: 18px; stroke: rgba(255,255,255,0.35); fill: none; }
+
+    .security-card {
+      background: linear-gradient(135deg, rgba(37,99,235,0.2), rgba(29,78,216,0.12));
+      border: 1.2px solid rgba(59,130,246,0.28);
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .security-card .icon-wrap {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(37,99,235,0.35);
+    }
+
+    .security-card .icon-wrap svg { width: 26px; height: 26px; fill: white; }
+
+    .security-card h3 { font-size: 15px; font-weight: 900; color: #86efac; margin-bottom: 4px; }
+    .security-card p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.45; font-weight: 500; }
+
+    .contact-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .contact-card h3 {
+      font-size: 16px; font-weight: 900; color: #fff;
+      display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+    }
+
+    .contact-row {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .contact-row:last-child { margin-bottom: 0; }
+    .contact-row svg { width: 18px; height: 18px; fill: #3b82f6; flex-shrink: 0; }
+    .contact-row span { font-size: 13.5px; color: rgba(255,255,255,0.5); font-weight: 700; }
+    .contact-row a { color: #fff; font-weight: 800; text-decoration: none; font-size: 13.5px; }
+    .contact-row a:hover { color: #60a5fa; }
+
+    .footer {
+      text-align: center;
+      padding: 0 20px 40px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+    }
+
+    @media (max-width: 500px) {
+      .hero h1 { font-size: 22px; }
+      .item-body { padding-left: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-icon">
+    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+  </div>
+  <h1>Friendly Match</h1>
+  <p id="hero-text">Verileriniz bizim için önemli. Bu sayfa hangi verilerin toplandığını, nasıl kullanıldığını ve nasıl korunduğunu açıklar.</p>
+</div>
+
+<div class="lang-tabs">
+  <button class="lang-btn active" onclick="setLang('tr')">Türkçe</button>
+  <button class="lang-btn" onclick="setLang('en')">English</button>
+</div>
+
+<!-- ═══════════════════════ TURKISH ═══════════════════════ -->
+<div class="container">
+  <div id="sec-tr" class="section active">
+
+    <div class="card">
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></div>
+          <div>
+            <div class="item-title">1. Genel Bilgilendirme</div>
+            <div class="item-short">Friendly Match, İstanbul'daki halı saha maçlarına katılım için kullanılan bir organizasyon uygulamasıdır.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">Friendly Match, İstanbul içindeki halı saha maçlarına katılım sağlamak amacıyla kullanılan bir organizasyon uygulamasıdır. Bu politika, kullanıcı bilgilerinin nasıl toplandığını, saklandığını, kullanıldığını ve korunduğunu açıklar.</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>
+          <div>
+            <div class="item-title">2. Toplanan Bilgiler</div>
+            <div class="item-short">Ad, telefon numarası, profil fotoğrafı, maç katılım bilgileri kaydedilebilir.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">Uygulama; kullanıcı adı, telefon numarası, profil fotoğrafı, maç katılım bilgileri, seçilen takım bilgisi, ödeme durumu ve maç başvuru kayıtlarını toplayabilir.</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+          <div>
+            <div class="item-title">3. Bilgilerin Kullanım Amacı</div>
+            <div class="item-short">Veriler profil oluşturma, maç katılımı, kadro yönetimi ve bildirimler için kullanılır.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">Toplanan bilgiler; kullanıcı profilini oluşturmak, maçlara katılımı yönetmek, takım kadrolarını göstermek, organizatör onayı sürecini yürütmek, bildirimler göndermek ve destek hizmeti sağlamak amacıyla kullanılır.</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+          <div>
+            <div class="item-title">4. Profil ve Kadro Görünürlüğü</div>
+            <div class="item-short">Telefon numaranız diğer kullanıcılara gösterilmez.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">Kullanıcıların telefon numarası diğer kullanıcılara gösterilmez. Maç kadrosunda yalnızca kullanıcının adı ve profil fotoğrafı görünebilir.</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></div>
+          <div>
+            <div class="item-title">5. Ödeme ve Dekont Süreci</div>
+            <div class="item-short">Uygulama içinde ödeme alınmaz. İşlemler WhatsApp üzerinden yürütülür.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">Friendly Match şu aşamada uygulama içi ödeme altyapısı kullanmaz. Kullanıcılar ödeme işlemini organizatör ile WhatsApp üzerinden gerçekleştirir. Dekontlar yalnızca WhatsApp üzerinden organizatöre gönderilir.</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <div>
+            <div class="item-title">6. Konum Bilgisi</div>
+            <div class="item-short">Uygulama GPS veya canlı konum izni istemez.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">Uygulama kullanıcıdan GPS veya canlı konum izni istemez. Saha adresi veya konumu maç listesinde gösterilebilir. Kullanıcı konuma tıkladığında harita uygulaması üzerinden görüntüleyebilir.</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div>
+          <div>
+            <div class="item-title">7. Bildirimler</div>
+            <div class="item-short">Yeni maç, iptal, güncelleme ve maç hatırlatma bildirimleri gönderilebilir.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">Uygulama; yeni maç, maç iptali, maç güncellemesi, katılım durumu ve maçtan önce hatırlatma gibi bildirimler gönderebilir.</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg></div>
+          <div>
+            <div class="item-title">8. Verilerin Saklanması</div>
+            <div class="item-short">Veriler Firebase Firestore ve Firebase Storage üzerinde güvenli şekilde saklanabilir.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">Kullanıcı bilgileri Firebase Firestore üzerinde, profil fotoğrafları ise Firebase Storage üzerinde saklanabilir. Veriler yalnızca uygulamanın çalışması ve maç organizasyon süreçlerinin yönetilmesi için tutulur.</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg></div>
+          <div>
+            <div class="item-title">9. Üçüncü Taraf Hizmetler</div>
+            <div class="item-short">Firebase servisleri kullanılabilir.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">Uygulamada Firebase servisleri kullanılabilir. İleride iyzico veya PayTR gibi ödeme altyapıları eklenebilir. Böyle bir durumda ödeme işlemleri ilgili sağlayıcının gizlilik kurallarına tabi olabilir.</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+          <div>
+            <div class="item-title">10. Veri Paylaşımı</div>
+            <div class="item-short">Kullanıcı bilgileri satılmaz ve reklam amacıyla paylaşılmaz.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">Kullanıcı bilgileri üçüncü kişilere satılmaz veya reklam amacıyla paylaşılmaz. Veriler yalnızca yasal zorunluluklar veya uygulamanın temel hizmetlerini sağlamak için gerekli teknik servislerle sınırlı şekilde işlenebilir.</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></div>
+          <div>
+            <div class="item-title">11. Hesap ve Veri Silme</div>
+            <div class="item-short">Silme talebinde bilgiler en geç 1 gün içinde silinir.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">Kullanıcı hesabını silmek istediğinde; adı, telefon numarası, profil fotoğrafı, maç başvuruları, ödeme durumu ve maç geçmişi silinir. Silme talepleri en geç 1 gün içinde işleme alınır.</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg></div>
+          <div>
+            <div class="item-title">12. Hizmet Bölgesi</div>
+            <div class="item-short">Friendly Match şu aşamada İstanbul içindeki halı saha organizasyonları için hizmet verir.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">Friendly Match şu aşamada yalnızca İstanbul içindeki halı saha organizasyonları için hizmet vermeyi hedefler.</div>
+      </div>
+
+    </div>
+
+    <div class="security-card">
+      <div class="icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+      <div>
+        <h3>Güvenliğiniz Önceliğimizdir</h3>
+        <p>Verileriniz yalnızca uygulama işleyişi, maç organizasyonu ve destek süreçleri için kullanılır.</p>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <h3>
+        <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:#3b82f6;flex-shrink:0"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        İletişim ve Destek
+      </h3>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <span>E-posta:</span>
+        <a href="mailto:sapardurdiyev1026@gmail.com">sapardurdiyev1026@gmail.com</a>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        <span>WhatsApp:</span>
+        <a href="tel:05536589996">0553 658 9996</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════ ENGLISH ═══════════════════════ -->
+  <div id="sec-en" class="section">
+
+    <div class="card">
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></div>
+          <div>
+            <div class="item-title">1. General Information</div>
+            <div class="item-short">Friendly Match is an organization app for joining football matches in Istanbul.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">Friendly Match is an organization app used to join football pitch matches in Istanbul. This policy explains how user information is collected, stored, used and protected.</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>
+          <div>
+            <div class="item-title">2. Collected Information</div>
+            <div class="item-short">Name, phone number, profile photo, and match participation data may be stored.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">The app may collect user name, phone number, profile photo, match participation data, selected team, payment status and application records.</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+          <div>
+            <div class="item-title">3. Purpose of Data Use</div>
+            <div class="item-short">Data is used for profiles, match participation, notifications and support.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">Collected data is used to create user profiles, manage match participation, display squads, send notifications and provide support.</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+          <div>
+            <div class="item-title">4. Data Sharing</div>
+            <div class="item-short">User data is not sold and not shared for advertising.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">User data is not sold or shared for advertising. Data may only be processed in a limited way for legal obligations or technical services required for core app functionality.</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></div>
+          <div>
+            <div class="item-title">5. Account & Data Deletion</div>
+            <div class="item-short">User data is deleted within 1 day upon request.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">When a user requests account deletion, all data including name, phone number, profile photo, match applications, payment status and match history is deleted. Requests are processed within 1 day at the latest.</div>
+      </div>
+
+      <div class="item">
+        <div class="item-header" onclick="toggle(this)">
+          <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div>
+          <div>
+            <div class="item-title">6. Notifications</div>
+            <div class="item-short">Match notifications and reminders may be sent.</div>
+          </div>
+          <div class="chevron"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="item-body">The app may send notifications for new matches, cancellations, updates, participation status and pre-match reminders.</div>
+      </div>
+
+    </div>
+
+    <div class="security-card">
+      <div class="icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+      <div>
+        <h3>Your Security Is Our Priority</h3>
+        <p>Your data is used only for app operation, match organization and support processes.</p>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <h3>
+        <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:#3b82f6;flex-shrink:0"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Contact & Support
+      </h3>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <span>Email:</span>
+        <a href="mailto:sapardurdiyev1026@gmail.com">sapardurdiyev1026@gmail.com</a>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        <span>WhatsApp:</span>
+        <a href="tel:05536589996">0553 658 9996</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  <p>© 2025 Friendly Match &nbsp;·&nbsp; Son güncelleme: Mayıs 2025</p>
+</div>
+
+<script>
+  function setLang(lang) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + lang).classList.add('active');
+    event.target.classList.add('active');
+    document.getElementById('hero-text').textContent = lang === 'tr'
+      ? 'Verileriniz bizim için önemli. Bu sayfa hangi verilerin toplandığını, nasıl kullanıldığını ve nasıl korunduğunu açıklar.'
+      : 'Your data matters to us. This page explains what data is collected, how it is used and how it is protected.';
+  }
+
+  function toggle(header) {
+    const item = header.parentElement;
+    item.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
